@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轻一点</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="轻一点"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#fdeef0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400&family=ZCOOL+KuaiLe&display=swap" media="print" onload="this.media='all'">
+<style>
+/* VOICE everyday, tender, airy
+   IDEA 韩系手帐: milky pink grid paper, white pages, a ribbon
+   PICTURE today's two weigh-ins, then the line chart
+   COLOUR milk pink ground, white paper, rose accent, cocoa-rose ink; fixed light palette
+   TYPE ZCOOL KuaiLe, Fredoka numerals
+   LAYOUT laptop: record left, chart right; phone: record, goal, chart, calendar */
+:root{color-scheme:light;--bg:#fdeef0;--pk:#fadfe3;--pk2:#f5c6cf;--rose:#e88fa2;--deep:#a94a61;--ink:#573d43;--soft:#85646b;--line:#f3d5da;--paper:#fffdfd;--lav:#9f8fc4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(#fff9 1px,transparent 1px),linear-gradient(90deg,#fff9 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:16px/1.55 "Fredoka","ZCOOL KuaiLe","Yuanti SC","YouYuan","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.15;font-weight:400}h2{font-size:20px;font-weight:400}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:22px;padding:0 14px}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sm{font-size:14px;color:var(--soft)}.main{background:#f7c3cd;color:#6d2f40}.ghost{background:var(--pk);color:var(--deep)}
+.on{background:var(--pk2);color:#7d2f44}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:1120px;margin:auto;padding:20px 16px 56px;display:grid;gap:16px}
+header{display:flex;align-items:center;gap:12px}header svg{width:54px;flex:none}header div{flex:1}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.col{display:grid;gap:16px;align-content:start}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+.datebar{display:flex;align-items:center;justify-content:space-between;margin:-6px -6px 12px}
+.datebar button{width:44px;padding:0;font-size:22px;color:var(--deep)}.datebar b{font-weight:400;font-size:20px;text-align:center}
+.slots{background:#fdf0f2;border-radius:24px;padding:4px 14px}
+.slot{display:flex;align-items:center;gap:12px;padding:14px 0}.slot+.slot{border-top:1px solid #f8dfe3}
+.slot>svg{width:40px;height:40px;flex:none}.slot label{flex:1;font-size:18px;line-height:1.2;white-space:nowrap}.slot label span{display:block;font-size:13px;color:var(--soft);margin-top:3px}
+.pill{display:flex;align-items:center;width:min(220px,64%);flex:none;background:#fff;border-radius:30px;padding:6px}.pill:focus-within{box-shadow:0 0 0 2px var(--pk2)}
+.pill input{flex:1;width:0;border:0;outline:0;background:none;text-align:center;font-size:28px;height:44px;padding:0}.pill input::placeholder{font-size:16px;color:#a37e86;transform:translateY(-3px)}
+.pill button{width:44px;flex:none;padding:0;font-size:22px;line-height:1;background:var(--pk);color:var(--deep)}
+.diff{min-height:23px;margin:10px 0 8px;text-align:center}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags button{padding:0 13px;font-size:14px;border:1px solid var(--line)}.tags .on{border-color:var(--pk2)}
+#save{width:100%;min-height:50px;border-radius:25px}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 80 64" aria-hidden="true"><g stroke="#e88fa2" stroke-width="1.5" stroke-linejoin="round"><path d="M36 30Q26 46 18 60L30 55 35 62Q39 46 41 32Z" fill="#f5c6cf"/><path d="M44 30Q54 46 62 60L50 55 45 62Q41 46 39 32Z" fill="#f5c6cf"/><path d="M38 26C28 8 8 2 4 10 0 20 2 38 8 42 18 46 32 36 38 30Z" fill="#fbdbe0"/><path d="M42 26C52 8 72 2 76 10 80 20 78 38 72 42 62 46 48 36 42 30Z" fill="#fbdbe0"/><path d="M34 27Q20 22 10 25M34 30Q22 31 14 35M46 27Q60 22 70 25M46 30Q58 31 66 35" fill="none"/><rect x="33" y="20" width="14" height="15" rx="6" fill="#f3b6c2"/></g></svg>
+<div><h1>轻一点</h1><p class="sm">早晚各称一次，慢慢来</p></div>
+<button class="ghost" id="unit" aria-label="切换单位">公斤</button></header>
+<p class="sm" id="status" role="status">正在读取你的记录…</p>
+<div class="grid"><div class="col">
+<section class="card">
+<div class="datebar"><button id="prev" aria-label="前一天">‹</button><b id="dlabel"></b><button id="next" aria-label="后一天">›</button></div>
+<div class="slots">
+<div class="slot"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fadfe3"/><g stroke="#ee9fae" stroke-width="2.6" stroke-linecap="round"><path d="M20 7v3M20 30v3M7 20h3M30 20h3M10.8 10.8l2.1 2.1M27.1 27.1l2.1 2.1M10.8 29.2l2.1-2.1M27.1 12.9l2.1-2.1"/></g><circle cx="20" cy="20" r="6.5" fill="#ee9fae"/></svg><label for="im">早上<span class="u"></span></label><div class="pill"><button data-s="im" data-d="-1" aria-label="早上减0.1">−</button><input id="im" inputmode="decimal" autocomplete="off" placeholder="填体重"><button data-s="im" data-d="1" aria-label="早上加0.1">+</button></div></div>
+<div class="slot"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ece3f3"/><path d="M18 9A11.5 11.5 0 1 0 31 23 9.5 9.5 0 0 1 18 9Z" fill="#b3a3d3"/><circle cx="28" cy="13" r="1.8" fill="#b3a3d3"/></svg><label for="ie">晚上<span class="u"></span></label><div class="pill"><button data-s="ie" data-d="-1" aria-label="晚上减0.1">−</button><input id="ie" inputmode="decimal" autocomplete="off" placeholder="填体重"><button data-s="ie" data-d="1" aria-label="晚上加0.1">+</button></div></div>
+</div><p class="sm diff" id="diff"></p><div class="tags" id="tags"></div>
+<button class="main" id="save" disabled>保存</button>
+</section>
+<style>
+.goalnum{font-size:34px;line-height:1.2;margin:4px 0}.goalnum small{font-size:15px;color:var(--soft)}
+.bar{height:16px;border-radius:8px;background:var(--pk);margin:10px 0 6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#f7c5ce,#e88fa2);transition:width .5s}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}form label{font-size:14px}form input{width:100%;min-height:44px;border:1px solid #dfabb5;border-radius:14px;padding:0 12px;background:#fff;font-size:16px}form .w{grid-column:1/-1}#gerr{color:var(--deep);font-size:14px}
+</style>
+<section class="card"><div class="row"><h2>我的目标</h2><button class="ghost" id="gedit">修改</button></div><div id="gview"></div>
+<form id="gform" hidden novalidate><label>身高 (cm)<input id="gh" inputmode="decimal"></label><label>起始体重 (<span class="u"></span>)<input id="gs" inputmode="decimal"></label><label class="w">目标体重 (<span class="u"></span>)<input id="gg" inputmode="decimal"></label><p class="w" id="gerr" role="alert"></p><button class="main w">保存目标</button></form></section>
+</div>
+<style>
+.fig{position:relative;height:320px;margin-top:8px}.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.seg{display:flex;background:var(--pk);border-radius:22px}.seg button{font-size:14px;padding:0 13px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.leg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;border-top:1px dashed var(--pk2);padding-top:14px}.stats b{display:block;font-size:22px;font-weight:400;white-space:nowrap}.stats span{font-size:13px;color:var(--soft)}
+svg text{font-size:13px;fill:#85646b;paint-order:stroke;stroke:#fffdfd;stroke-width:4px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px;margin-top:6px}.cal span{color:var(--soft)}
+.cal button{padding:0;min-height:48px;border-radius:14px;position:relative;font-size:14px}.cal svg{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px}.cal em{position:relative;font-style:normal}.cal .sel{box-shadow:inset 0 0 0 2px var(--rose)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#573d43;color:#fff;border-radius:24px;padding:4px 8px 4px 18px;display:flex;align-items:center;gap:8px;max-width:92vw;min-height:48px;z-index:9}#toast button{color:#fbd5dc}
+</style>
+<div class="col">
+<section class="card"><div class="row"><h2 id="ctitle">体重曲线</h2><div class="seg" id="seg"><button data-r="7">周</button><button data-r="30">月</button><button data-r="90">季</button><button data-r="0">全部</button></div></div>
+<div class="fig"><svg id="ch" role="img" aria-label="早晚体重折线图"></svg></div>
+<div class="leg"><span><i style="background:#e0778d"></i>早上</span><span><i style="background:#9f8fc4"></i>晚上</span><span><i style="background:#f9d3da;height:10px"></i>早晨7日均线</span></div>
+<div class="stats" id="stats"></div></section>
+<section class="card"><div class="row"><h2 id="cmon"></h2><div><button class="ghost" id="cp" aria-label="上个月">‹</button> <button class="ghost" id="cn" aria-label="下个月">›</button></div></div>
+<div class="cal" id="cal"></div><div class="row" style="margin-top:8px"><p class="sm">浅心：记了一次　深心：早晚都记了</p><div><button class="ghost" id="copy">复制全部记录</button> <button class="ghost" id="imp">导入</button></div></div>
+<form id="iform" hidden><label class="w" for="itext">把“复制全部记录”得到的文字粘贴到这里<textarea id="itext" rows="5" style="width:100%;font:inherit;border:1px solid #dfabb5;border-radius:14px;padding:10px;margin-top:6px"></textarea></label><button class="main w">导入记录</button></form></section>
+</div></div>
+</main><div id="toast" role="status" hidden><span></span><button hidden>撤销</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),LS='pink-weight',TAGS=['运动了','睡得好','睡得少','聚餐','有点水肿','生理期'],WK='日一二三四五六';
+let S={entries:{},goal:null,unit:'kg'},ready=false,ref=null,exists=false,range=30,tags=[],dirty=false,pick=null;
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=k=>{const a=k.split('-');return new Date(+a[0],a[1]-1,+a[2])},add=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return key(d)},dn=k=>Math.round(Date.UTC(+k.slice(0,4),k.slice(5,7)-1,+k.slice(8))/864e5);
+const today=()=>key(new Date());let sel=today(),last=sel,cm=pd(sel);cm.setDate(1);
+const f=()=>S.unit==='jin'?2:1,un=()=>S.unit==='jin'?'斤':'公斤',show=v=>(v*f()).toFixed(1),sgn=v=>{const s=(Math.abs(v)*f()).toFixed(1);return s==='0.0'?s:(v>0?'+':'−')+s};
+const num=v=>typeof v==='number'&&isFinite(v)?v:null,E=k=>{const e=S.entries[k]||{};return{m:num(e.m),e:num(e.e),t:Array.isArray(e.t)?e.t:[]}};
+const days=()=>Object.keys(S.entries).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&(E(k).m!==null||E(k).e!==null)).sort();
+const avg=(end,n=7)=>{const v=[];for(let i=0;i<n;i++){const x=E(add(end,-i)).m;if(x!==null)v.push(x)}return v.length?{v:v.reduce((a,b)=>a+b)/v.length,n:v.length}:null};
+// undefined: not a number, null: empty
+const read=i=>{const t=$(i).value.trim().replace(/[,，。]/g,'.');if(!t)return null;const n=Number(t);return isFinite(n)?Math.round(n/f()*1000)/1000:undefined};
+const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?merge(o[k]&&typeof o[k]==='object'?o[k]:{},b[k]):b[k];return o};
+let tt;const toast=(t,undo)=>{const b=$('toast').querySelector('button');$('toast').querySelector('span').textContent=t;b.hidden=!undo;b.onclick=()=>{$('toast').hidden=true;undo()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?6000:2600)};
+let q=Promise.resolve();
+const patch=p=>q=q.catch(()=>{}).then(async()=>{
+  const n=merge(S,p);
+  if(ref){exists?await ref.update(p):await ref.set(n);exists=true}else localStorage.setItem(LS,JSON.stringify(n));
+  S=merge(S,p);draw();
+});
+const tryPatch=async(p,ok,undo)=>{try{await patch(p);if(ok)toast(ok,undo);return true}catch(e){toast('没保存成功，检查网络后再试一次');return false}};
+
+function fill(){const e=E(sel);$('im').value=e.m===null?'':show(e.m);$('ie').value=e.e===null?'':show(e.e);tags=e.t.slice();dirty=false}
+function drawTags(){$('tags').innerHTML=TAGS.map(t=>`<button data-t="${t}" aria-pressed="${tags.includes(t)}" class="${tags.includes(t)?'on':''}">${t}</button>`).join('')}
+function drawDiff(){const m=read('im'),e=read('ie'),p=E(add(sel,-1));let t='早上起床上完厕所、空腹时称最准';
+  if(m&&e)t=`今日早晚差 ${sgn(e-m)} ${un()}，吃饭喝水带来的波动很正常`;else if(m&&p.e!==null)t=`比前一晚 ${sgn(m-p.e)} ${un()}`;else if(m&&p.m!==null)t=`比前一天早上 ${sgn(m-p.m)} ${un()}`;$('diff').textContent=t.replace('今日',sel===today()?'今日':'当日')}
+function draw(){
+  if(!dirty)fill();
+  const d=pd(sel);$('dlabel').textContent=`${d.getMonth()+1}月${d.getDate()}日 周${WK[d.getDay()]}${sel===today()?' · 今天':''}`;$('next').disabled=sel>=today();
+  document.querySelectorAll('.u').forEach(x=>x.textContent=un());$('unit').textContent=un();$('save').disabled=!ready;$('gedit').disabled=!ready;$('unit').disabled=!ready;
+  drawTags();drawDiff();goal();stats();cal();chart();
+}
+function latest(){const k=days().reverse().find(k=>E(k).m!==null);if(k)return E(k).m;const l=days().pop();return l?E(l).e:null}
+function goal(){const g=S.goal,ok=g&&num(g.start)&&num(g.target),c=latest();$('gedit').textContent=ok?'修改':'设定目标';
+  if(!ok){$('gview').innerHTML='<p class="sm">写下身高和目标体重，就能看到进度啦。</p>';return}
+  const cur=c===null?g.start:c,left=cur-g.target,p=g.start>g.target?Math.max(0,Math.min(1,(g.start-cur)/(g.start-g.target))):0,w=Math.ceil(left/.5);
+  $('gview').innerHTML=left<=0.04?`<p class="goalnum">到达目标啦</p><p class="sm">恭喜你！接下来好好吃饭，保持住就好。</p>`:
+  `<p class="goalnum"><small>还差</small> ${show(left)} <small>${un()}</small></p><div class="bar"><i style="width:${p*100}%"></i></div><div class="row sm"><span>起点 ${show(g.start)}</span><span>完成 ${Math.round(p*100)}%</span><span>目标 ${show(g.target)}</span></div><p class="sm" style="margin-top:8px">按每周 ${show(.5)} ${un()} 的舒服节奏，大约还要 ${w} 周。</p>`}
+function stats(){const t=today(),a=avg(t),b=avg(add(t,-7)),ds=days(),ch=a&&b&&a.n>2&&b.n>2?a.v-b.v:null;let nn=0,ns=0;
+  for(let i=0;i<14;i++){const x=E(add(t,-i)).m,y=E(add(t,-i-1)).e;if(x!==null&&y!==null){nn++;ns+=x-y}}
+  $('stats').innerHTML=[[a?show(a.v):'—','近7天早晨均重'],[ch===null?'—':sgn(ch),'比上一周均重'],[nn?sgn(ns/nn):'—','平均一夜变化']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('ctitle').textContent=ch===null?'体重曲线':ch<-1?'降得有点快，记得好好吃饭':ch<-.05?`这周均重轻了 ${show(-ch)} ${un()}`:ch>.05?'这周稍有回升，很正常':'这周很平稳'}
+function cal(){const y=cm.getFullYear(),m=cm.getMonth(),n=new Date(y,m+1,0).getDate();let h=[...WK].map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(new Date(y,m,1).getDay()),c=0;
+  for(let i=1;i<=n;i++){const k=key(new Date(y,m,i)),e=E(k),r=(e.m!==null)+(e.e!==null);if(r)c++;
+    h+=`<button data-k="${k}" ${k>today()?'disabled':''} class="${k===sel?'sel':''}" aria-label="${m+1}月${i}日，记录${r}次">${r?`<svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 8a5.2 5.2 0 0 1 10-2 5.2 5.2 0 0 1 10 2c0 3-2 7-10 13Z" fill="${r>1?'#f3b3bf':'#fbe0e4'}"/></svg>`:''}<em>${i}</em></button>`}
+  $('cal').innerHTML=h;$('cmon').textContent=`${y}年${m+1}月，记录了 ${c} 天`;$('cn').disabled=key(new Date(y,m+1,1))>today()}
+function chart(){
+  const s=$('ch'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',+b.dataset.r===range));
+  let ds=days();const demo=!ds.length,end=today();let get=E,start;
+  if(demo){start=add(end,-13);ds=[];const D={};for(let i=0;i<14;i++){const k=add(start,i),v=55-i*.07+Math.sin(i*1.9)*.25;D[k]={m:v,e:v+.6+Math.cos(i)*.15};ds.push(k)}get=k=>D[k]||{m:null,e:null}}
+  else{start=range?add(end,1-range):ds[0];if(dn(end)-dn(start)<6)start=add(end,-6);ds=ds.filter(k=>k>=start&&k<=end)}
+  const vs=[];ds.forEach(k=>{const e=get(k);if(e.m!==null)vs.push(e.m);if(e.e!==null)vs.push(e.e)});
+  const g=!demo&&S.goal&&num(S.goal.target);
+  if(!vs.length){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">这段时间还没有记录</text>`;return}
+  let lo=Math.min(...vs),hi=Math.max(...vs);const near=g&&g>lo-4&&g<hi+4;if(near){lo=Math.min(lo,g);hi=Math.max(hi,g)}
+  const F=f(),span=Math.max((hi-lo)*F,1),st=[.5,1,2,5,10,20].find(x=>span/x<=5)||50;lo=Math.floor((lo*F-.1)/st)*st;hi=Math.ceil((hi*F+.1)/st)*st;
+  const L=42,R=16,T=18,B=30,x0=dn(start),xn=Math.max(dn(end)-x0,1),X=k=>L+(dn(k)-x0)/xn*(W-L-R),Y=v=>T+(hi-v*F)/(hi-lo)*(H-T-B);
+  let o='';for(let v=lo;v<=hi+.01;v+=st)o+=`<path d="M${L} ${Y(v/F)}H${W-R}" stroke="#f8e3e6"/><text x="${L-8}" y="${Y(v/F)+4}" text-anchor="end">${demo?'':st<1?v.toFixed(1):v}</text>`;
+  const tn=Math.min(W<520?3:6,xn);for(let i=0;i<=tn;i++){const k=add(start,Math.round(xn*i/tn)),a=pd(k);o+=`<text x="${X(k)}" y="${H-8}" text-anchor="${i===tn?'end':i?'middle':'start'}">${a.getMonth()+1}/${a.getDate()}</text>`}
+  const path=p=>p.map((a,i)=>(i?'L':'M')+a[0].toFixed(1)+' '+a[1].toFixed(1)).join('');
+  if(!demo){const ap=ds.filter(k=>E(k).m!==null).map(k=>{const a=avg(k);return a.n>2?[X(k),Y(a.v)]:null}).filter(Boolean);if(ap.length>1)o+=`<path d="${path(ap)}" fill="none" stroke="#f9d3da" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`}
+  if(near)o+=`<path d="M${L} ${Y(g)}H${W-R}" stroke="#a94a61" stroke-dasharray="3 5"/><text x="${L+6}" y="${Y(g)-6}" style="fill:#a94a61">目标 ${show(g)}</text>`;
+  [['e','#9f8fc4'],['m','#e0778d']].forEach(([n,c])=>{const p=ds.filter(k=>get(k)[n]!==null).map(k=>[X(k),Y(get(k)[n])]);o+=`<g opacity="${demo?.35:1}"><path d="${path(p)}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`+(xn<=45?p.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="4" fill="#fff" stroke="${c}" stroke-width="2"/>`).join(''):'')+'</g>'});
+  if(demo)o+=`<text x="${W/2}" y="${H-52}" text-anchor="middle" style="font-size:15px">示例曲线，记下第一次体重后换成你的</text>`;
+  if(pick&&!demo&&ds.includes(pick)){const e=E(pick),a=pd(pick),bw=138,bx=Math.max(L,Math.min(W-R-bw,X(pick)-bw/2)),tx=e.t.filter(t=>TAGS.includes(t)).slice(0,2).join(' ');
+    o+=`<path d="M${X(pick)} ${T}V${H-B}" stroke="#e88fa2"/><rect x="${bx}" y="2" width="${bw}" height="${tx?70:50}" rx="14" fill="#573d43"/><g style="--c:#fff">`+[`${a.getMonth()+1}月${a.getDate()}日`,`早 ${e.m===null?'—':show(e.m)}　晚 ${e.e===null?'—':show(e.e)}`,tx].map((t,i)=>`<text x="${bx+12}" y="${21+i*20}" style="fill:#fff;stroke:none">${t}</text>`).join('')+'</g>'}
+  s.innerHTML=o;
+  s.onpointermove=s.onpointerdown=v=>{if(demo)return;const px=v.clientX-s.getBoundingClientRect().left,k=ds.reduce((a,b)=>Math.abs(X(b)-px)<Math.abs(X(a)-px)?b:a);if(k!==pick){pick=k;chart()}};
+  s.onpointerleave=v=>{if(v.pointerType==='mouse'){pick=null;chart()}};
+}
+const go=async k=>{if(k>today()||k===sel)return;if(dirty&&!await save())return;sel=k;dirty=false;cm=pd(k);cm.setDate(1);draw()};
+async function save(){
+  if(!ready)return false;const m=read('im'),e=read('ie');
+  for(const v of [m,e])if(v===undefined||(v!==null&&(v<25||v>250))){toast(`体重好像不太对，看看数字和单位（现在是${un()}）`);return false}
+  const k=sel,old=E(k);if(m===null&&e===null&&old.m===null&&old.e===null){toast('先填早上或晚上的体重吧');return dirty=false}
+  const was=dirty;dirty=false;$('save').disabled=true;
+  const ok=await tryPatch({entries:{[k]:{m,e,t:tags.slice()}}},'记好啦',()=>tryPatch({entries:{[k]:old}},'已撤销'));
+  if(!ok){dirty=was;$('save').disabled=false}return ok;
+}
+$('save').onclick=save;$('prev').onclick=()=>go(add(sel,-1));$('next').onclick=()=>go(add(sel,1));
+['im','ie'].forEach(i=>{$(i).oninput=()=>{dirty=true;drawDiff()};$(i).onkeydown=e=>{if(e.key==='Enter')save()}});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const i=b.dataset.s;let v=read(i);if(v===undefined)return;if(v===null){v=read(i==='im'?'ie':'im')||latest()||(S.goal&&S.goal.start);if(!v){$(i).focus();return}$(i).value=show(v)}else $(i).value=(v*f()+.1*b.dataset.d).toFixed(1);dirty=true;drawDiff()});
+$('tags').onclick=e=>{const t=e.target.dataset.t;if(!t)return;tags=tags.includes(t)?tags.filter(x=>x!==t):[...tags,t];dirty=true;drawTags()};
+$('seg').onclick=e=>{if(e.target.dataset.r){range=+e.target.dataset.r;pick=null;chart()}};
+$('cal').onclick=e=>{const b=e.target.closest('[data-k]');if(b)go(b.dataset.k)};
+$('cp').onclick=()=>{cm.setMonth(cm.getMonth()-1);cal()};$('cn').onclick=()=>{cm.setMonth(cm.getMonth()+1);cal()};
+$('unit').onclick=async()=>{if(dirty&&!await save())return;$('gform').hidden=true;tryPatch({unit:S.unit==='jin'?'kg':'jin'})};
+$('gedit').onclick=()=>{const h=$('gform').hidden=!$('gform').hidden,g=S.goal||{},c=latest();if(h)return;$('gerr').textContent='';$('gh').value=num(g.height)||'';$('gs').value=num(g.start)?show(g.start):c?show(c):'';$('gg').value=num(g.target)?show(g.target):''};
+$('gform').onsubmit=async e=>{e.preventDefault();const h=Number($('gh').value),s=read('gs'),t=read('gg'),er=x=>$('gerr').textContent=x;
+  if(!(h>=120&&h<=220))return er('身高请填 120 到 220 厘米');if(!s||s<25||s>250||!t)return er('起始和目标体重都要填');
+  const min=18.5*(h/100)**2;if(t<min-.05)return er(`这个身高的健康体重下限约 ${(Math.ceil(min*f()*10)/10).toFixed(1)} ${un()}（BMI 18.5），目标请不要低于它。想再低的话，先问问医生。`);
+  if(t>=s)return er('目标要比起始体重低一些');if(await tryPatch({goal:{height:h,start:s,target:t}},'目标定好啦，慢慢来'))$('gform').hidden=true};
+$('copy').onclick=()=>{const t='日期\t早上(kg)\t晚上(kg)\t备注\n'+days().map(k=>{const e=E(k);return[k,e.m===null?'':e.m.toFixed(1),e.e===null?'':e.e.toFixed(1),e.t.join(' ')].join('\t')}).join('\n');navigator.clipboard.writeText(t).then(()=>toast('已复制，可以粘贴到表格里'),()=>toast('复制没成功，再试一次'))};
+$('imp').onclick=()=>{$('iform').hidden=!$('iform').hidden};
+$('iform').onsubmit=async ev=>{ev.preventDefault();const en={};let n=0;
+  for(const l of $('itext').value.split(/\r?\n/)){const c=l.split('\t'),k=c[0].trim();if(!/^\d{4}-\d\d-\d\d$/.test(k)||key(pd(k))!==k||k>today())continue;
+    const w=x=>{const v=parseFloat(x);return v>=25&&v<=250?v:null},o=E(k),m=w(c[1]),e=w(c[2]);if(m===null&&e===null)continue;
+    en[k]={m:m===null?o.m:m,e:e===null?o.e:e,t:[...new Set([...o.t,...(c[3]||'').trim().split(' ').filter(t=>TAGS.includes(t))])]};n++}
+  if(!n){toast('没找到能导入的记录');return}
+  if(await tryPatch({entries:en},'导入了 '+n+' 天的记录')){$('itext').value='';$('iform').hidden=true}};
+const tick=()=>{const t=today();if(t!==last){if(sel===last&&!dirty){sel=t;cm=pd(t);cm.setDate(1)}last=t;draw()}};
+setInterval(tick,60000);document.addEventListener('visibilitychange',tick);
+const ro=new ResizeObserver(()=>chart());ro.observe($('ch'));
+const norm=d=>({...d,entries:d&&d.entries&&typeof d.entries==='object'?d.entries:{},goal:d&&d.goal||null,unit:d&&d.unit==='jin'?'jin':'kg'});
+const local=()=>{try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}};
+async function boot(){
+  let db=null,uid=null;try{if(window.claude&&claude.use){const r=await Promise.all([claude.use('db'),claude.use('user')]);db=r[0];uid=r[1]?await r[1].id():null}}catch(e){}
+  if(!db||!uid){S=norm(local()||{});ready=true;$('status').textContent='记录保存在这台设备的浏览器里，只有你能看到';draw();return}
+  ref=db.doc('data/users/'+uid+'/weight');
+  const tm=setTimeout(()=>$('status').textContent='网络有点慢，还在读取你的记录…',10000);
+  ref.onSnapshot(s=>{
+    if(s.exists)S=norm(s.data());
+    if(!s.metadata.fromCache){clearTimeout(tm);exists=s.exists||exists;$('status').hidden=true;
+      if(!ready){ready=true;const l=local();if(l&&l.entries){const miss={};for(const k in l.entries)if(!S.entries[k])miss[k]=l.entries[k];
+        patch({entries:miss,...(!S.goal&&l.goal?{goal:l.goal}:{})}).then(()=>localStorage.removeItem(LS)).catch(()=>{})}}}
+    draw();
+  },()=>{clearTimeout(tm);ready=false;$('status').hidden=false;$('status').textContent='和云端断开了，关掉页面重新打开就好。';draw()});
+}
+draw();boot();
+}
+</script></body></html>
